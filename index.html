@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101426">
+<title>SachVerse — Explore Everything</title>
+<style>
+:root{--bg:#0b1020;--panel:#121a2e;--panel2:#18233b;--text:#f4f6ff;--muted:#a9b4cc;--line:rgba(255,255,255,.1);--a:#8b7cff;--b:#27d6c2;--gold:#ffc76b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at 80% -10%,#28325b 0,transparent 34%),var(--bg);color:var(--text);font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+a{color:inherit;text-decoration:none}button,input,textarea,select{font:inherit}.wrap{width:min(1160px,92%);margin:auto}
+header{position:sticky;top:0;z-index:10;background:rgba(11,16,32,.82);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;align-items:center;gap:11px;font-weight:850;font-size:22px;letter-spacing:-.7px}.logo{width:39px;height:39px;border-radius:13px;background:linear-gradient(135deg,var(--a),var(--b));display:grid;place-items:center;color:#091321;font-weight:950;box-shadow:0 8px 28px #8b7cff55}.brand span:last-child{color:#bdb5ff}.links{display:flex;gap:22px;color:var(--muted);font-weight:600}.links a:hover,.links a.active{color:white}.navright{display:flex;gap:10px;align-items:center}.btn{border:0;border-radius:12px;padding:11px 16px;font-weight:750;cursor:pointer;background:linear-gradient(110deg,var(--a),#6b9cff);color:white;box-shadow:0 8px 24px #786cff33}.btn.secondary{background:var(--panel2);border:1px solid var(--line);box-shadow:none;color:var(--text)}
+.hero{padding:76px 0 52px;display:grid;grid-template-columns:1.1fr .9fr;gap:35px;align-items:center}.eyebrow{display:inline-flex;align-items:center;gap:8px;color:#c5c0ff;background:#8b7cff1c;border:1px solid #8b7cff55;padding:7px 12px;border-radius:99px;font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase}.eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--b);box-shadow:0 0 12px var(--b)}h1{font-size:clamp(42px,6vw,72px);line-height:1.02;letter-spacing:-3px;margin:20px 0}.gradient{background:linear-gradient(100deg,#fff 10%,#b8afff 52%,#63e8d7);-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{max-width:590px;color:var(--muted);font-size:17px}.heroactions{display:flex;gap:12px;margin-top:26px;flex-wrap:wrap}.stats{display:flex;gap:26px;margin-top:35px}.stat strong{display:block;font-size:21px}.stat small{color:var(--muted)}
+.heroart{min-height:360px;position:relative;border:1px solid var(--line);border-radius:28px;background:linear-gradient(145deg,#1b2850,#121a2e 62%);overflow:hidden;padding:25px;box-shadow:0 25px 80px #0005}.orb{position:absolute;width:230px;height:230px;border-radius:50%;background:linear-gradient(135deg,#8b7cff,#27d6c2);filter:blur(1px);opacity:.8;right:15px;top:30px;box-shadow:0 0 90px #8b7cff66}.floating{position:absolute;background:#111a30dd;border:1px solid #ffffff24;backdrop-filter:blur(12px);border-radius:17px;padding:14px 16px;box-shadow:0 18px 40px #0005}.float1{top:45px;left:22px}.float2{right:18px;bottom:35px}.float3{left:34px;bottom:60px}.floating b{display:block;font-size:14px}.floating small{color:var(--muted)}.tile{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:10px;margin-right:8px;background:#8b7cff2b}
+.section{padding:34px 0 50px}.sectionhead{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:22px}.kicker{color:var(--b);font-size:12px;font-weight:850;letter-spacing:1.5px;text-transform:uppercase}.section h2{font-size:30px;letter-spacing:-1px;margin:5px 0}.muted{color:var(--muted)}.categories{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}.cat{padding:17px 13px;border-radius:17px;background:linear-gradient(145deg,#182440,#111a2d);border:1px solid var(--line);transition:.2s}.cat:hover{transform:translateY(-4px);border-color:#8b7cff99}.cat .emoji{font-size:25px;display:block;margin-bottom:10px}.cat b{display:block}.cat small{color:var(--muted)}
+.toolbar{display:flex;gap:12px;align-items:center;margin:18px 0 22px;flex-wrap:wrap}.search{flex:1;min-width:220px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 15px;color:white;outline:none}.filter{background:var(--panel);border:1px solid var(--line);color:white;padding:11px 13px;border-radius:12px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.post{border:1px solid var(--line);border-radius:19px;overflow:hidden;background:linear-gradient(145deg,#17223b,#10182a);transition:.2s}.post:hover{transform:translateY(-4px);border-color:#8b7cff88}.thumb{height:175px;display:grid;place-items:center;font-size:50px;background:linear-gradient(135deg,#323d72,#176c73);position:relative}.thumb.purple{background:linear-gradient(135deg,#513f86,#a34d85)}.thumb.orange{background:linear-gradient(135deg,#875b34,#b94e65)}.thumb.blue{background:linear-gradient(135deg,#244d7c,#4266ad)}.thumb.green{background:linear-gradient(135deg,#1c655c,#638d4d)}.thumb .tag{position:absolute;left:13px;top:13px;background:#0b1020bb;border:1px solid #ffffff30;padding:5px 9px;border-radius:99px;font-size:11px;font-weight:800}.postbody{padding:17px}.postbody small{color:var(--b);font-weight:800;text-transform:uppercase;letter-spacing:.8px;font-size:10px}.postbody h3{font-size:18px;line-height:1.3;margin:8px 0}.postbody p{color:var(--muted);margin:0 0 12px;font-size:13px}.meta{display:flex;justify-content:space-between;color:#8491ac;font-size:11px}
+.banner{margin:18px 0 55px;padding:30px;border:1px solid #8b7cff55;border-radius:22px;background:linear-gradient(110deg,#242653,#123a48);display:flex;align-items:center;justify-content:space-between;gap:20px}.banner h2{margin:0 0 5px;font-size:25px}.banner p{margin:0;color:#c1c9df}
+footer{border-top:1px solid var(--line);padding:28px 0 38px;color:var(--muted)}.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.foot b{color:white}
+.modal{display:none;position:fixed;inset:0;z-index:30;background:#050812cc;backdrop-filter:blur(8px);padding:20px;overflow:auto}.modal.open{display:grid;place-items:center}.dialog{width:min(620px,100%);background:#121b30;border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:0 25px 90px #0009}.dialoghead{display:flex;justify-content:space-between;align-items:center}.dialog h2{margin:0}.close{background:none;border:0;color:white;font-size:25px;cursor:pointer}.field{display:grid;gap:6px;margin:13px 0}.field label{font-size:13px;color:#cbd3e5;font-weight:700}.field input,.field textarea,.field select{background:#0b1222;border:1px solid var(--line);border-radius:10px;padding:11px;color:white}.field textarea{min-height:90px;resize:vertical}.note{font-size:12px;color:var(--muted);background:#202c45;padding:12px;border-radius:10px}.empty{grid-column:1/-1;text-align:center;padding:35px;color:var(--muted);border:1px dashed var(--line);border-radius:16px}
+@media(max-width:850px){.links{display:none}.hero{grid-template-columns:1fr;padding-top:48px}.heroart{min-height:290px}.categories{grid-template-columns:repeat(3,1fr)}.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.nav{height:66px}.brand{font-size:19px}.navright .secondary{display:none}.hero{padding:42px 0 30px}h1{letter-spacing:-2px}.stats{gap:16px}.categories{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}.sectionhead{align-items:start;flex-direction:column}.banner{align-items:start;flex-direction:column}.heroart{min-height:260px}.orb{width:180px;height:180px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+<a class="brand" href="#"><span class="logo">S</span><span>Sach<span>Verse</span></span></a>
+<nav class="links"><a class="active" href="#home">Home</a><a href="#explore">Explore</a><a href="#latest">Latest</a><a href="#about">About</a></nav>
+<div class="navright"><button class="btn secondary" onclick="openAdmin()">Admin</button><a class="btn" href="#explore">Explore Now ↗</a></div>
+</div></header>
+<main>
+<section class="wrap hero" id="home">
+<div><span class="eyebrow"><i></i> YOUR WORLD. YOUR DISCOVERY.</span><h1>Discover more.<br><span class="gradient">Know everything.</span></h1>
+<p>Welcome to SachVerse — one destination for fresh stories, useful knowledge, creative photos, videos, news and entertainment.</p>
+<div class="heroactions"><a class="btn" href="#latest">Explore latest posts ↗</a><a class="btn secondary" href="#about">About SachVerse</a></div>
+<div class="stats"><div class="stat"><strong>06+</strong><small>Content worlds</small></div><div class="stat"><strong>24/7</strong><small>Explore anytime</small></div><div class="stat"><strong>∞</strong><small>Ideas to discover</small></div></div></div>
+<div class="heroart"><div class="orb"></div><div class="floating float1"><span class="tile">📰</span><b>Trending stories</b><small>News & updates</small></div><div class="floating float2"><span class="tile">🎬</span><b>Watch & explore</b><small>Videos and creativity</small></div><div class="floating float3"><span class="tile">📚</span><b>Learn something new</b><small>Knowledge for everyone</small></div></div>
+</section>
+<section class="wrap section" id="explore"><div class="sectionhead"><div><div class="kicker">Explore your interests</div><h2>One platform. Many worlds.</h2><div class="muted">Choose a category and find something interesting.</div></div></div>
+<div class="categories">
+<a class="cat" href="#latest" onclick="setFilter('News')"><span class="emoji">📰</span><b>News</b><small>Stories & updates</small></a>
+<a class="cat" href="#latest" onclick="setFilter('Photos')"><span class="emoji">📸</span><b>Photos</b><small>Visual gallery</small></a>
+<a class="cat" href="#latest" onclick="setFilter('Videos')"><span class="emoji">🎥</span><b>Videos</b><small>Watch & enjoy</small></a>
+<a class="cat" href="#latest" onclick="setFilter('Education')"><span class="emoji">🎓</span><b>Education</b><small>Learn & grow</small></a>
+<a class="cat" href="#latest" onclick="setFilter('Funny')"><span class="emoji">😂</span><b>Funny</b><small>Smile a little</small></a>
+<a class="cat" href="#latest" onclick="setFilter('Blog')"><span class="emoji">✍️</span><b>Blogs</b><small>Ideas & opinions</small></a>
+</div></section>
+<section class="wrap section" id="latest"><div class="sectionhead"><div><div class="kicker">Fresh from SachVerse</div><h2>Latest discoveries</h2><div class="muted">A handpicked mix to get you started.</div></div><button class="btn secondary" onclick="openAdmin()">＋ Add a post</button></div>
+<div class="toolbar"><input class="search" id="search" placeholder="Search posts..." oninput="renderPosts()"><select class="filter" id="filter" onchange="renderPosts()"><option>All</option><option>News</option><option>Photos</option><option>Videos</option><option>Education</option><option>Funny</option><option>Blog</option></select></div>
+<div class="grid" id="posts"></div></section>
+<section class="wrap banner" id="about"><div><h2>Welcome to your digital universe.</h2><p>SachVerse brings curiosity, creativity and knowledge together.</p></div><a class="btn" href="mailto:hello@sachverse.example">Contact us ↗</a></section>
+</main>
+<footer><div class="wrap foot"><div><b>✦ SachVerse</b><div>Explore everything. Discover your world.</div></div><div>© <span id="year"></span> SachVerse · Built for curious minds</div></div></footer>
+<div class="modal" id="adminModal"><div class="dialog"><div class="dialoghead"><h2>Add a new post</h2><button class="close" onclick="closeAdmin()">×</button></div>
+<p class="muted">Add a sample post to this browser preview.</p>
+<form id="postForm"><div class="field"><label>Post title</label><input id="title" required maxlength="90" placeholder="Enter a title"></div>
+<div class="field"><label>Category</label><select id="category"><option>News</option><option>Photos</option><option>Videos</option><option>Education</option><option>Funny</option><option>Blog</option></select></div>
+<div class="field"><label>Short description</label><textarea id="description" required maxlength="220" placeholder="What is this post about?"></textarea></div>
+<div class="field"><label>Image or video thumbnail URL (optional)</label><input id="image" type="url" placeholder="https://..."></div>
+<div class="note">Preview limitation: posts added here are saved only in this browser using local storage. For public uploads from any device, SachVerse needs a backend, database, user login and media storage.</div>
+<button class="btn" type="submit" style="margin-top:15px">Publish preview post</button></form></div></div>
+<script>
+const starter=[
+{title:"The stories shaping today",category:"News",description:"A sample space for current affairs, explainers and important updates.",emoji:"📰",tone:"blue",date:"Featured"},
+{title:"A little inspiration in every frame",category:"Photos",description:"A gallery for beautiful moments, creative photography and visual stories.",emoji:"📸",tone:"purple",date:"Gallery"},
+{title:"Ideas that come alive on screen",category:"Videos",description:"A home for videos, short clips, tutorials and creative showcases.",emoji:"🎬",tone:"orange",date:"Watch"},
+{title:"Learn one useful thing every day",category:"Education",description:"Notes, explainers, exam preparation and knowledge made simple.",emoji:"🎓",tone:"green",date:"Learning"},
+{title:"Because every day needs a laugh",category:"Funny",description:"Memes, light-hearted posts and fun moments to share.",emoji:"😂",tone:"purple",date:"Fun"},
+{title:"Thoughts, guides and fresh perspectives",category:"Blog",description:"Long-form articles, personal ideas, how-to guides and opinions.",emoji:"✍️",tone:"blue",date:"Read"}
+];
+let userPosts=JSON.parse(localStorage.getItem("sv_posts")||"[]");
+function renderPosts(){let q=document.getElementById("search").value.toLowerCase(),f=document.getElementById("filter").value;let all=[...userPosts,...starter];let found=all.filter(p=>(f==="All"||p.category===f)&&(p.title+" "+p.description+" "+p.category).toLowerCase().includes(q));let el=document.getElementById("posts");el.innerHTML=found.map(p=>`<article class="post"><div class="thumb ${p.tone||"blue"}">${p.image?`<img src="${safe(p.image)}" alt="" style="width:100%;height:100%;object-fit:cover">`:p.emoji||"✦"}<span class="tag">${safe(p.category)}</span></div><div class="postbody"><small>${safe(p.date||"New post")}</small><h3>${safe(p.title)}</h3><p>${safe(p.description)}</p><div class="meta"><span>SachVerse Editorial</span><span>Explore ↗</span></div></div></article>`).join("")||'<div class="empty">No posts found. Try another search or category.</div>'}
+function safe(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function setFilter(v){document.getElementById("filter").value=v;renderPosts()}
+function openAdmin(){document.getElementById("adminModal").classList.add("open")}
+function closeAdmin(){document.getElementById("adminModal").classList.remove("open")}
+document.getElementById("postForm").addEventListener("submit",e=>{e.preventDefault();let c=document.getElementById("category").value;userPosts.unshift({title:document.getElementById("title").value,category:c,description:document.getElementById("description").value,image:document.getElementById("image").value,emoji:({News:"📰",Photos:"📸",Videos:"🎥",Education:"🎓",Funny:"😂",Blog:"✍️"})[c],tone:"blue",date:"Just added"});localStorage.setItem("sv_posts",JSON.stringify(userPosts));e.target.reset();closeAdmin();setFilter("All");document.getElementById("latest").scrollIntoView()});
+document.getElementById("year").textContent=new Date().getFullYear();renderPosts();
+</script>
+</body></html>
